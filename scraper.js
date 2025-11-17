@@ -11,14 +11,10 @@ export async function scrapeJob(url) {
     const html = await response.text();
     const $ = load(html);
 
-    const title = $("h1").first().text().trim();
-    const description = $("div[data-test='description']").text().trim();
-    const budget = $("strong[data-test='budget']").text().trim() || null;
-
     return {
         url,
-        title,
-        description,
-        budget
+        title: $("h1").first().text().trim(),
+        description: $("div[data-test='description']").text().trim(),
+        budget: $("strong[data-test='budget']").text().trim() || null
     };
 }
